@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Care Consultancy — Software House · Abu Dhabi</title>
+<meta name="description" content="Core Care Consultancy builds websites, mobile apps, games, AI solutions and digital marketing from Abu Dhabi, UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070B16;
+  --surface:#0E1526;
+  --line:rgba(143,174,247,.14);
+  --blue-hi:#8FAEF7;
+  --blue-mid:#5578E0;
+  --blue-deep:#3A55B8;
+  --text:#E9EDF8;
+  --muted:#8A93AB;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue-mid);color:#fff}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Archivo',sans-serif;font-stretch:110%;font-weight:800;line-height:1.04;letter-spacing:-.01em}
+
+/* ---------- ambient background ---------- */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(143,174,247,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,174,247,.045) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+}
+.bg-glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(120px);opacity:.35}
+.bg-glow.g1{width:640px;height:640px;top:-220px;right:-140px;background:radial-gradient(circle,var(--blue-deep),transparent 65%)}
+.bg-glow.g2{width:520px;height:520px;top:52%;left:-200px;background:radial-gradient(circle,#22315e,transparent 65%)}
+
+/* ---------- logo mark ---------- */
+.mark{display:block}
+.f-hi{fill:#8FAEF7}
+.f-mid{fill:#7495EE}
+.f-fold{fill:#4E6FD6}
+.f-deep{fill:#3A55B8}
+
+/* ---------- preloader ---------- */
+#preloader{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:38px;
+  background:radial-gradient(900px 500px at 50% 40%,#0C1327,var(--ink) 70%);
+  transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .5s ease .35s;
+}
+#preloader.done{transform:translateY(-100%);opacity:0;pointer-events:none}
+body.loading{overflow:hidden}
+.pl-stage{perspective:900px}
+.pl-mark{
+  position:relative;width:120px;aspect-ratio:256/317;
+  transform-style:preserve-3d;
+  animation:plSpin 3.2s cubic-bezier(.45,0,.2,1) infinite;
+}
+@keyframes plSpin{
+  0%{transform:rotateY(0) rotateX(8deg)}
+  50%{transform:rotateY(180deg) rotateX(-8deg)}
+  100%{transform:rotateY(360deg) rotateX(8deg)}
+}
+.pl-layer{position:absolute;inset:0;opacity:0}
+.pl-layer svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 14px 26px rgba(20,35,90,.5))}
+.pl-l1{animation:plIn1 .9s cubic-bezier(.22,1,.36,1) .15s forwards}
+.pl-l2{animation:plIn2 .9s cubic-bezier(.22,1,.36,1) .4s forwards}
+.pl-l3{animation:plIn3 .9s cubic-bezier(.22,1,.36,1) .65s forwards}
+.pl-l4{animation:plIn4 .9s cubic-bezier(.22,1,.36,1) .9s forwards}
+@keyframes plIn1{from{opacity:0;transform:translateZ(220px) translateX(-70px) rotateZ(-24deg)}to{opacity:1;transform:translateZ(46px)}}
+@keyframes plIn2{from{opacity:0;transform:translateZ(200px) translateX(70px) rotateZ(20deg)}to{opacity:1;transform:translateZ(22px)}}
+@keyframes plIn3{from{opacity:0;transform:translateZ(-180px) translateY(70px) rotateZ(16deg)}to{opacity:1;transform:translateZ(-12px)}}
+@keyframes plIn4{from{opacity:0;transform:translateZ(240px) scale(2.2)}to{opacity:1;transform:translateZ(34px)}}
+.pl-glow{
+  position:absolute;left:50%;top:50%;width:340px;height:340px;border-radius:50%;
+  transform:translate(-50%,-50%);filter:blur(70px);opacity:.5;pointer-events:none;
+  background:radial-gradient(circle,rgba(85,120,224,.5),transparent 65%);
+  animation:plPulse 2.4s ease-in-out infinite;
+}
+@keyframes plPulse{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(1)}50%{opacity:.6;transform:translate(-50%,-50%) scale(1.12)}}
+.pl-brand{font-family:'Archivo';font-stretch:118%;font-weight:900;font-size:1.05rem;letter-spacing:.28em;text-align:center;opacity:0;animation:plFade .8s ease .9s forwards}
+.pl-brand span{display:block;font-family:'JetBrains Mono';font-weight:400;font-size:.56rem;letter-spacing:.55em;color:var(--muted);margin-top:6px}
+@keyframes plFade{to{opacity:1}}
+.pl-bar{width:min(240px,60vw);height:3px;border-radius:100px;background:rgba(143,174,247,.14);overflow:hidden}
+.pl-bar i{display:block;height:100%;width:0%;border-radius:100px;background:linear-gradient(90deg,var(--blue-hi),var(--blue-mid));transition:width .25s ease}
+.pl-count{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.3em;color:var(--blue-hi)}
+@media (prefers-reduced-motion:reduce){
+  #preloader{display:none}
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(7,11,22,.62);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:26px;height:auto}
+.brand-name{font-family:'Archivo';font-stretch:118%;font-weight:900;font-size:.95rem;letter-spacing:.04em}
+.brand-name span{display:block;font-family:'JetBrains Mono';font-weight:400;font-size:.55rem;letter-spacing:.42em;color:var(--muted);margin-top:1px}
+.nav-links{display:flex;gap:36px;font-size:.85rem;font-weight:500;color:var(--muted)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--blue-hi);transition:width .3s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Archivo';font-weight:700;font-size:.82rem;letter-spacing:.03em;
+  padding:13px 26px;border-radius:100px;cursor:pointer;border:0;
+  background:linear-gradient(135deg,var(--blue-hi),var(--blue-mid) 55%,var(--blue-deep));
+  color:#fff;transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(85,120,224,.35)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--blue-hi);box-shadow:0 10px 30px rgba(85,120,224,.18)}
+
+/* ---------- hero ---------- */
+header{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;padding:150px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:100px;padding:8px 18px;margin-bottom:28px;background:rgba(14,21,38,.5)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blue-hi);box-shadow:0 0 12px var(--blue-hi);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.9rem);font-weight:850}
+.hero h1 .grad{
+  background:linear-gradient(100deg,var(--blue-hi) 10%,var(--blue-mid) 55%,#9db9ff 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lede{color:var(--muted);font-size:1.08rem;max-width:520px;margin:26px 0 38px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:44px;margin-top:56px}
+.hero-meta div strong{font-family:'Archivo';font-stretch:112%;font-weight:800;font-size:1.7rem;display:block;color:var(--text)}
+.hero-meta div span{font-size:.78rem;color:var(--muted)}
+
+/* ---------- hero slider ---------- */
+.h-slider{display:grid}
+.h-slide{
+  grid-area:1/1;opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.h-slide.active{opacity:1;transform:translateY(0);pointer-events:auto}
+.h-slide .tagline{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.h-slide .tagline span{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.1em;color:var(--blue-hi);border:1px solid var(--line);border-radius:100px;padding:5px 12px;background:rgba(14,21,38,.5)}
+.h-controls{display:flex;align-items:center;gap:22px;margin-top:34px}
+.h-dots{display:flex;gap:9px}
+.h-dot{
+  width:26px;height:4px;border-radius:100px;border:0;cursor:pointer;
+  background:rgba(143,174,247,.22);transition:background .3s,width .3s;padding:0;
+  position:relative;overflow:hidden;
+}
+.h-dot.active{width:46px;background:rgba(143,174,247,.28)}
+.h-dot.active::after{
+  content:"";position:absolute;inset:0;transform-origin:left;
+  background:linear-gradient(90deg,var(--blue-hi),var(--blue-mid));
+  animation:fillbar 5s linear forwards;
+}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.h-slider-wrap.paused .h-dot.active::after{animation-play-state:paused}
+.h-arrows{display:flex;gap:10px}
+.h-arrow{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+  background:rgba(14,21,38,.6);color:var(--text);display:grid;place-items:center;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.h-arrow:hover{border-color:var(--blue-hi);box-shadow:0 8px 24px rgba(85,120,224,.25);transform:translateY(-2px)}
+.h-arrow svg{width:15px;height:15px}
+
+/* ---------- logo slider (tech stack) ---------- */
+.logo-slider{position:relative;z-index:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(11,17,32,.6);padding:26px 0}
+.logo-slider .fade{position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
+.logo-slider .fade.l{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.logo-slider .fade.r{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+.logo-track{display:flex;width:max-content;animation:marq 36s linear infinite}
+.logo-slider:hover .logo-track{animation-play-state:paused}
+.logo-set{display:flex;align-items:center;gap:18px;padding-right:18px}
+.logo-pill{
+  display:flex;align-items:center;gap:11px;white-space:nowrap;
+  border:1px solid var(--line);border-radius:100px;padding:11px 22px;
+  background:linear-gradient(160deg,rgba(20,29,52,.7),rgba(11,17,32,.7));
+  transition:border-color .3s,transform .3s;
+}
+.logo-pill:hover{border-color:rgba(143,174,247,.45);transform:translateY(-3px)}
+.logo-pill svg{width:17px;height:17px;stroke:var(--blue-hi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo-pill b{font-family:'Archivo';font-stretch:112%;font-weight:700;font-size:.82rem;letter-spacing:.06em;color:var(--text)}
+.logo-pill i{font-family:'JetBrains Mono';font-style:normal;font-size:.58rem;letter-spacing:.14em;color:var(--muted)}
+
+/* ---------- 3D logo sculpture ---------- */
+.stage{perspective:1100px;display:flex;justify-content:center;align-items:center;position:relative;min-height:440px}
+.sculpt{
+  position:relative;width:min(340px,72vw);aspect-ratio:256/317;
+  transform-style:preserve-3d;
+}
+/* each layer covers the SAME area with the SAME viewBox, so the mark always assembles perfectly */
+.layer{position:absolute;inset:0}
+.layer svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 18px 30px rgba(20,35,90,.45))}
+.lz1{transform:translateZ(64px)}
+.lz2{transform:translateZ(28px)}
+.lz3{transform:translateZ(44px)}
+.lz4{transform:translateZ(-14px)}
+.p-shadow{
+  position:absolute;left:8%;right:8%;bottom:-14%;height:60px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(85,120,224,.35),transparent 70%);
+  filter:blur(24px);transform:translateZ(-80px);
+}
+.orbit{position:absolute;border:1px dashed rgba(143,174,247,.18);border-radius:50%;animation:spin 40s linear infinite}
+.orbit.o1{inset:-14%}
+.orbit.o2{inset:-27%;animation-duration:65s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{
+  position:absolute;font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.12em;
+  padding:7px 13px;border-radius:100px;border:1px solid var(--line);
+  background:rgba(14,21,38,.9);backdrop-filter:blur(8px);color:var(--blue-hi);
+  white-space:nowrap;transform:translateZ(90px);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateZ(90px) translateY(0)}50%{transform:translateZ(90px) translateY(-10px)}}
+.chip.c1{top:-2%;left:-16%}
+.chip.c2{top:26%;right:-22%;animation-delay:-1s}
+.chip.c3{top:58%;left:-22%;animation-delay:-2s}
+.chip.c4{bottom:8%;right:-14%;animation-delay:-3s}
+.chip.c5{bottom:-10%;left:14%;animation-delay:-4s}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;z-index:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(11,17,32,.6)}
+.marquee-track{display:flex;gap:64px;padding:20px 0;width:max-content;animation:marq 30s linear infinite}
+.marquee-track span{font-family:'Archivo';font-stretch:115%;font-weight:700;font-size:.95rem;letter-spacing:.14em;color:var(--muted);display:flex;align-items:center;gap:64px;white-space:nowrap}
+.marquee-track em{font-style:normal;color:var(--blue-mid)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:1;padding:120px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:64px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4vw,3.2rem);max-width:640px}
+.sec-head p{color:var(--muted);max-width:380px;font-size:.95rem}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(20,29,52,.75),rgba(11,17,32,.75));
+  padding:36px 30px;overflow:hidden;
+  transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;
+  will-change:transform;
+}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(143,174,247,.12),transparent 45%);
+  pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(143,174,247,.4)}
+.card .fold{
+  position:absolute;top:0;right:0;width:70px;height:70px;
+  background:linear-gradient(225deg,var(--blue-mid) 0%,var(--blue-deep) 48%,transparent 50%);
+  opacity:.22;transition:opacity .3s,width .3s,height .3s;
+}
+.card:hover .fold{opacity:.55;width:86px;height:86px}
+.card .num{font-family:'JetBrains Mono';font-size:.68rem;color:var(--muted);letter-spacing:.2em}
+.card .icon{
+  width:52px;height:52px;border-radius:14px;margin:22px 0 20px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(143,174,247,.16),rgba(85,120,224,.08));
+  border:1px solid var(--line);
+}
+.card .icon svg{width:24px;height:24px;stroke:var(--blue-hi);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.22rem;margin-bottom:12px;font-stretch:108%}
+.card p{color:var(--muted);font-size:.9rem}
+.card ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.card ul li{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.08em;color:var(--blue-hi);border:1px solid var(--line);border-radius:100px;padding:5px 11px}
+.card.cta-card{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;
+  background:
+    radial-gradient(420px 220px at 80% -10%,rgba(85,120,224,.3),transparent 70%),
+    linear-gradient(160deg,rgba(26,37,70,.9),rgba(11,17,32,.9));
+  border-color:rgba(143,174,247,.3);
+}
+.card.cta-card h3{font-size:1.5rem}
+.card.cta-card p{font-size:.92rem}
+
+/* process */
+.process{background:linear-gradient(180deg,transparent,rgba(14,21,38,.5) 20%,rgba(14,21,38,.5) 80%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:40px 30px;border-right:1px solid var(--line);background:rgba(11,17,32,.5);transition:background .35s}
+.step:last-child{border-right:0}
+.step:hover{background:rgba(20,29,52,.7)}
+.step .k{font-family:'Archivo';font-stretch:112%;font-weight:900;font-size:2.6rem;background:linear-gradient(180deg,var(--blue-hi),var(--blue-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:1.05rem;margin:16px 0 10px}
+.step p{color:var(--muted);font-size:.85rem}
+
+/* why / stats */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why-copy p{color:var(--muted);margin:22px 0 30px;max-width:480px}
+.tick-list{list-style:none;display:grid;gap:14px}
+.tick-list li{display:flex;gap:14px;align-items:flex-start;font-size:.95rem}
+.tick-list .tk{
+  flex:0 0 22px;height:22px;border-radius:7px;margin-top:2px;
+  background:linear-gradient(135deg,var(--blue-hi),var(--blue-deep));
+  display:grid;place-items:center;font-size:.7rem;color:#fff;font-weight:700;
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat{
+  border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;
+  background:linear-gradient(160deg,rgba(20,29,52,.7),rgba(11,17,32,.7));
+}
+.stat strong{font-family:'Archivo';font-stretch:112%;font-weight:850;font-size:2.4rem;display:block;background:linear-gradient(100deg,var(--blue-hi),#b9ccff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.82rem}
+
+/* contact */
+.cta-panel{
+  position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  padding:90px 60px;text-align:center;
+  background:
+    radial-gradient(700px 340px at 50% -10%,rgba(85,120,224,.28),transparent 70%),
+    linear-gradient(160deg,rgba(20,29,52,.85),rgba(9,13,26,.9));
+}
+.cta-panel h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:20px}
+.cta-panel p{color:var(--muted);max-width:520px;margin:0 auto 40px}
+.cta-panel .mark-bg{position:absolute;right:-40px;bottom:-90px;width:320px;opacity:.08;pointer-events:none}
+.contact-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px 0 40px;background:rgba(7,11,22,.8)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.foot-grid .cols{display:flex;gap:80px;flex-wrap:wrap}
+.foot-grid h4{font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.22em;color:var(--muted);margin-bottom:18px;font-weight:500}
+.foot-grid a{display:block;font-size:.88rem;color:var(--text);opacity:.75;margin-bottom:10px;transition:opacity .2s,color .2s}
+.foot-grid a:hover{opacity:1;color:var(--blue-hi)}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px;color:var(--muted);font-size:.78rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:80px}
+  .stage{order:-1;min-height:400px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+  .why-grid{grid-template-columns:1fr;gap:50px}
+  .chip.c1{left:0}.chip.c2{right:0}.chip.c3{left:-4%}.chip.c4{right:0}
+}
+@media (max-width:680px){
+  .wrap{padding:0 20px}
+  .nav-links{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .cta-panel{padding:64px 26px}
+  .hero-meta{gap:26px;flex-wrap:wrap}
+  .sculpt{width:min(240px,64vw)}
+  .stage{min-height:340px}
+  .chip{font-size:.56rem}
+  .chip.c1{left:-6%}.chip.c3{left:-8%}.chip.c5{left:6%}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="preloader" role="status" aria-label="Loading Core Care Consultancy">
+  <div class="pl-glow"></div>
+  <div class="pl-stage">
+    <div class="pl-mark">
+      <div class="pl-layer pl-l1"><svg viewBox="0 0 256 317"><path class="f-hi" d="M157.67 0L0 157.67l48.8 48.8L255.27 0z"/></svg></div>
+      <div class="pl-layer pl-l2"><svg viewBox="0 0 256 317"><path class="f-mid" d="M156.57 145.4l-84.42 84.42 48.98 49.72 48.71-48.71 85.43-85.43z"/></svg></div>
+      <div class="pl-layer pl-l3"><svg viewBox="0 0 256 317"><path class="f-deep" d="M121.13 279.53l37.08 37.08h97.05l-85.42-86.15z"/></svg></div>
+      <div class="pl-layer pl-l4"><svg viewBox="0 0 256 317"><path class="f-fold" d="M71.6 230.36l48.79-48.79 48.79 48.79-48.79 48.79z"/></svg></div>
+    </div>
+  </div>
+  <div class="pl-brand">CORE CARE<span>CONSULTANCY</span></div>
+  <div class="pl-bar"><i id="plBar"></i></div>
+  <div class="pl-count" id="plCount">0%</div>
+</div>
+
+<div class="bg-grid"></div>
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg">
+        <path class="f-hi" d="M157.67 0L0 157.67l48.8 48.8L255.27 0z"/>
+        <path class="f-mid" d="M156.57 145.4l-84.42 84.42 48.98 49.72 48.71-48.71 85.43-85.43z"/>
+        <path class="f-deep" d="M121.13 279.53l37.08 37.08h97.05l-85.42-86.15z"/>
+        <path class="f-fold" d="M71.6 230.36l48.79-48.79 48.79 48.79-48.79 48.79z"/>
+      </svg>
+      <div class="brand-name">CORE CARE<span>CONSULTANCY</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Start a project
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero-grid">
+    <div class="hero">
+      <div class="eyebrow rv"><span class="dot"></span><span class="mono">Software house · Abu Dhabi, UAE</span></div>
+
+      <div class="h-slider-wrap rv" id="heroSlider">
+        <div class="h-slider">
+          <div class="h-slide active">
+            <h1>We engineer the <span class="grad">digital core</span> of your business.</h1>
+            <p class="lede">Web, mobile, games, AI and marketing — designed, built and scaled under one roof by Core Care Consultancy.</p>
+            <div class="tagline"><span>WEB</span><span>MOBILE</span><span>GAMES</span><span>AI</span><span>MARKETING</span></div>
+          </div>
+          <div class="h-slide">
+            <h1>Websites that <span class="grad">load fast</span> and sell faster.</h1>
+            <p class="lede">SEO-ready websites, web apps and e-commerce stores built to turn every visitor into a customer.</p>
+            <div class="tagline"><span>NEXT.JS</span><span>REACT</span><span>WORDPRESS</span><span>E-COMMERCE</span></div>
+          </div>
+          <div class="h-slide">
+            <h1>One codebase. <span class="grad">Both app stores.</span></h1>
+            <p class="lede">Smooth, native-feeling iOS and Android apps — designed, built and published without doubling your budget.</p>
+            <div class="tagline"><span>FLUTTER</span><span>REACT NATIVE</span><span>iOS</span><span>ANDROID</span></div>
+          </div>
+          <div class="h-slide">
+            <h1>Worlds players <span class="grad">don't want to leave.</span></h1>
+            <p class="lede">2D and 3D game development with polished UI/UX — from concept and HUD design to full playable builds.</p>
+            <div class="tagline"><span>UNITY</span><span>UNREAL</span><span>UI/UX</span><span>2D / 3D</span></div>
+          </div>
+          <div class="h-slide">
+            <h1>Put <span class="grad">AI to work</span> inside your business.</h1>
+            <p class="lede">Chatbots, automation and document intelligence that cut costs, save hours and unlock new revenue.</p>
+            <div class="tagline"><span>CHATBOTS</span><span>AUTOMATION</span><span>LLM APPS</span><span>INTEGRATIONS</span></div>
+          </div>
+          <div class="h-slide">
+            <h1>Be seen by the <span class="grad">right people,</span> every day.</h1>
+            <p class="lede">Meta Ads, SEO and social content engines that keep your brand in front of buyers, not just browsers.</p>
+            <div class="tagline"><span>META ADS</span><span>SEO</span><span>SOCIAL MEDIA</span><span>ANALYTICS</span></div>
+          </div>
+        </div>
+
+        <div class="h-controls">
+          <div class="h-dots" id="heroDots"></div>
+          <div class="h-arrows">
+            <button class="h-arrow" id="prevSlide" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="h-arrow" id="nextSlide" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta rv">
+        <a class="btn" href="#contact">Get a free consultation
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="#services">Explore services</a>
+      </div>
+      <div class="hero-meta rv">
+        <div><strong data-count="50">0</strong><span>Projects delivered</span></div>
+        <div><strong data-count="5">0</strong><span>Core service lines</span></div>
+        <div><strong data-count="24">0</strong><span>Hrs avg. response</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="sculpt" id="sculpt">
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+
+        <!-- Every layer shares the same viewBox & full-size box, so the mark always lines up -->
+        <div class="layer lz1"><svg viewBox="0 0 256 317"><path class="f-hi" d="M157.67 0L0 157.67l48.8 48.8L255.27 0z"/></svg></div>
+        <div class="layer lz2"><svg viewBox="0 0 256 317"><path class="f-mid" d="M156.57 145.4l-84.42 84.42 48.98 49.72 48.71-48.71 85.43-85.43z"/></svg></div>
+        <div class="layer lz4"><svg viewBox="0 0 256 317"><path class="f-deep" d="M121.13 279.53l37.08 37.08h97.05l-85.42-86.15z"/></svg></div>
+        <div class="layer lz3"><svg viewBox="0 0 256 317"><path class="f-fold" d="M71.6 230.36l48.79-48.79 48.79 48.79-48.79 48.79z"/></svg></div>
+
+        <div class="p-shadow"></div>
+        <div class="chip c1">web.dev( )</div>
+        <div class="chip c2">mobile.apps</div>
+        <div class="chip c3">game.dev</div>
+        <div class="chip c4">ai.engine</div>
+        <div class="chip c5">marketing++</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="logo-slider" aria-label="Technologies we work with">
+  <div class="fade l"></div><div class="fade r"></div>
+  <div class="logo-track" id="logoTrack">
+    <div class="logo-set">
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg><b>React</b><i>WEB</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 16V8l8 8V8"/></svg><b>Next.js</b><i>WEB</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M14 2L4 12l3 3 10-10zM14 12l-5 5 3 3 5-5zM12 17l3 3"/></svg><b>Flutter</b><i>MOBILE</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><b>React Native</b><i>MOBILE</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12L3 7M12 12v10"/></svg><b>Unity</b><i>GAMES</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15a3 3 0 1 0 0-6"/></svg><b>Unreal</b><i>GAMES</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4c2 0 4 1.8 4 4a4 4 0 0 1-2.5 3.7A4 4 0 0 1 12 21a4 4 0 0 1-5.5-6.3A4 4 0 0 1 4 11c0-2.2 2-4 4-4a4 4 0 0 1 4-4z"/></svg><b>AI &amp; LLMs</b><i>INTELLIGENCE</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M8 3H6a2 2 0 0 0-2 2v4c0 1-1 2-2 2 1 0 2 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4c0 1 1 2 2 2-1 0-2 1-2 2v4a2 2 0 0 1-2 2h-2"/></svg><b>Python</b><i>AI / BACKEND</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg><b>WordPress</b><i>WEB</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M6 7h12l1.5 13.5H4.5zM9 7a3 3 0 0 1 6 0"/></svg><b>Shopify</b><i>E-COMMERCE</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-8.5L3 11z"/></svg><b>Meta Ads</b><i>MARKETING</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><b>SEO</b><i>MARKETING</i></div>
+      <div class="logo-pill"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="3"/><circle cx="9" cy="12" r="3"/><circle cx="9" cy="18" r="3"/><circle cx="15" cy="12" r="3"/><path d="M15 9a3 3 0 1 0-3-3"/></svg><b>Figma</b><i>DESIGN</i></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="mono rv">// What we build</div>
+        <h2 class="rv" style="margin-top:14px">Five disciplines. One team. Zero handoffs.</h2>
+      </div>
+      <p class="rv">From your first landing page to a full AI-powered product — every layer of your digital presence, handled end to end.</p>
+    </div>
+
+    <div class="svc-grid">
+      <div class="card rv"><div class="fold"></div>
+        <div class="num">SVC — 01</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l-2 2.5L7 14M17 9l2 2.5L17 14M13 8l-2 8"/></svg></div>
+        <h3>Web Development</h3>
+        <p>Blazing-fast, SEO-ready websites, web apps and e-commerce stores that turn visitors into customers.</p>
+        <ul><li>Next.js</li><li>React</li><li>WordPress</li><li>E-commerce</li></ul>
+      </div>
+
+      <div class="card rv"><div class="fold"></div>
+        <div class="num">SVC — 02</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Mobile Applications</h3>
+        <p>iOS and Android apps built with one codebase — smooth, native-feeling and ready for the App Store and Play Store.</p>
+        <ul><li>Flutter</li><li>React Native</li><li>iOS</li><li>Android</li></ul>
+      </div>
+
+      <div class="card rv"><div class="fold"></div>
+        <div class="num">SVC — 03</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 9h4M8 7v4M15 8h.01M18 10h.01"/><path d="M17.4 5H6.6a4.6 4.6 0 0 0-4.5 5.6l.9 4.6A3 3 0 0 0 8 17l1-1h6l1 1a3 3 0 0 0 5-1.8l.9-4.6A4.6 4.6 0 0 0 17.4 5z"/></svg></div>
+        <h3>Game Development</h3>
+        <p>2D and 3D games with polished UI/UX — from concept art and HUD design to full builds players love.</p>
+        <ul><li>Unity</li><li>Unreal</li><li>UI/UX</li><li>2D / 3D</li></ul>
+      </div>
+
+      <div class="card rv"><div class="fold"></div>
+        <div class="num">SVC — 04</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4c2 0 4 1.8 4 4a4 4 0 0 1-2.5 3.7A4 4 0 0 1 12 21a4 4 0 0 1-5.5-6.3A4 4 0 0 1 4 11c0-2.2 2-4 4-4a4 4 0 0 1 4-4z"/><path d="M12 8v8M9 12h6"/></svg></div>
+        <h3>Artificial Intelligence</h3>
+        <p>Chatbots, automation, document intelligence and custom AI features that cut costs and unlock new revenue.</p>
+        <ul><li>Chatbots</li><li>Automation</li><li>LLM apps</li><li>Integrations</li></ul>
+      </div>
+
+      <div class="card rv"><div class="fold"></div>
+        <div class="num">SVC — 05</div>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-8.5L3 11z"/></svg></div>
+        <h3>Digital Marketing</h3>
+        <p>Meta Ads, SEO, social media and content engines that put your brand in front of the right people, every day.</p>
+        <ul><li>Meta Ads</li><li>SEO</li><li>Social Media</li><li>Analytics</li></ul>
+      </div>
+
+      <div class="card cta-card rv">
+        <div class="mono">// Something else?</div>
+        <h3>Have a custom idea in mind?</h3>
+        <p>If it runs on a screen, we can scope it. Tell us your idea and get a clear plan and quote — free.</p>
+        <a class="btn" href="#contact">Let's scope it
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="mono rv">// How we work</div>
+        <h2 class="rv" style="margin-top:14px">A process you can see, not a black box.</h2>
+      </div>
+      <p class="rv">Milestone-based delivery with clear payments, weekly updates and no surprises at handover.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="k">01</div><h3>Discover</h3><p>We map your goals, users and competitors, then define exactly what success looks like.</p></div>
+      <div class="step"><div class="k">02</div><h3>Design</h3><p>Wireframes and high-fidelity designs you approve before a single line of code is written.</p></div>
+      <div class="step"><div class="k">03</div><h3>Build</h3><p>Agile sprints with weekly demos — you watch the product take shape in real time.</p></div>
+      <div class="step"><div class="k">04</div><h3>Launch &amp; grow</h3><p>Deployment, training and ongoing marketing so the launch is the start, not the finish.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="why-copy">
+      <div class="mono rv">// Why Core Care</div>
+      <h2 class="rv" style="margin-top:14px;font-size:clamp(1.9rem,3.6vw,2.9rem)">Built in the UAE. Priced for growing businesses.</h2>
+      <p class="rv">Most agencies make you choose between design, development and marketing teams that never talk to each other. We keep the whole stack in one room — so your website, app and campaigns all pull in the same direction.</p>
+      <ul class="tick-list rv">
+        <li><span class="tk">✓</span>Fixed milestone pricing — you always know what you pay and when</li>
+        <li><span class="tk">✓</span>Bilingual delivery (English &amp; Arabic) for UAE &amp; GCC markets</li>
+        <li><span class="tk">✓</span>AI-accelerated workflows for faster delivery at lower cost</li>
+        <li><span class="tk">✓</span>Post-launch support, maintenance and growth retainers</li>
+      </ul>
+    </div>
+    <div class="stat-grid">
+      <div class="stat rv"><strong data-count="50">0</strong><span>Projects shipped across web, mobile &amp; marketing</span></div>
+      <div class="stat rv"><strong data-count="10">0</strong><span>Industries served, from salons to engineering firms</span></div>
+      <div class="stat rv"><strong data-count="98">0</strong><span>% client satisfaction on delivered milestones</span></div>
+      <div class="stat rv"><strong data-count="3">0</strong><span>Countries with active clients — UAE, Pakistan, USA</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-panel rv">
+      <svg class="mark-bg" viewBox="0 0 256 317" xmlns="http://www.w3.org/2000/svg">
+        <path class="f-hi" d="M157.67 0L0 157.67l48.8 48.8L255.27 0z"/>
+        <path class="f-mid" d="M156.57 145.4l-84.42 84.42 48.98 49.72 48.71-48.71 85.43-85.43z"/>
+        <path class="f-deep" d="M121.13 279.53l37.08 37.08h97.05l-85.42-86.15z"/>
+        <path class="f-fold" d="M71.6 230.36l48.79-48.79 48.79 48.79-48.79 48.79z"/>
+      </svg>
+      <div class="mono">// Let's talk</div>
+      <h2 style="margin-top:16px">Have an idea?<br>Let's make it real.</h2>
+      <p>Tell us what you're building — a website, a mobile app, a game or an AI tool — and get a free consultation with a clear plan and quote within 48 hours.</p>
+      <div class="contact-row">
+        <a class="btn" href="mailto:hello@corecare.ae">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+          hello@corecare.ae
+        </a>
+        <a class="btn ghost" href="https://wa.me/971500000000" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4c-1.5 0-2.9-.4-4.1-1L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          WhatsApp us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 256 317" style="width:30px" xmlns="http://www.w3.org/2000/svg">
+          <path class="f-hi" d="M157.67 0L0 157.67l48.8 48.8L255.27 0z"/>
+          <path class="f-mid" d="M156.57 145.4l-84.42 84.42 48.98 49.72 48.71-48.71 85.43-85.43z"/>
+          <path class="f-deep" d="M121.13 279.53l37.08 37.08h97.05l-85.42-86.15z"/>
+          <path class="f-fold" d="M71.6 230.36l48.79-48.79 48.79 48.79-48.79 48.79z"/>
+        </svg>
+        <div class="brand-name">CORE CARE<span>CONSULTANCY</span></div>
+      </a>
+      <div class="cols">
+        <div>
+          <h4>SERVICES</h4>
+          <a href="#services">Web Development</a>
+          <a href="#services">Mobile Applications</a>
+          <a href="#services">Game Development</a>
+          <a href="#services">Artificial Intelligence</a>
+          <a href="#services">Digital Marketing</a>
+        </div>
+        <div>
+          <h4>COMPANY</h4>
+          <a href="#why">Why us</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h4>REACH US</h4>
+          <a href="mailto:hello@corecare.ae">hello@corecare.ae</a>
+          <a href="#">Abu Dhabi, United Arab Emirates</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Core Care Consultancy. All rights reserved.</span>
+      <span class="mono" style="color:var(--muted)">DESIGN · BUILD · GROW</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- preloader ---- */
+(function(){
+  const pl = document.getElementById('preloader');
+  if (!pl) return;
+  if (reduce) { pl.remove(); document.body.classList.remove('loading'); return; }
+
+  const bar = document.getElementById('plBar');
+  const count = document.getElementById('plCount');
+  let p = 0, loaded = false;
+  window.addEventListener('load', () => { loaded = true; });
+
+  const iv = setInterval(() => {
+    // climb quickly to 80, then wait for real page load to finish the last 20
+    const target = loaded ? 100 : 80;
+    p = Math.min(p + (target - p) * 0.12 + 0.6, target);
+    bar.style.width = p + '%';
+    count.textContent = Math.floor(p) + '%';
+    if (p >= 100) {
+      clearInterval(iv);
+      count.textContent = '100%';
+      setTimeout(() => {
+        pl.classList.add('done');
+        document.body.classList.remove('loading');
+        setTimeout(() => pl.remove(), 1400);
+      }, 350);
+    }
+  }, 40);
+
+  // safety: never trap the user for more than 6s
+  setTimeout(() => { loaded = true; }, 6000);
+})();
+
+/* ---- 3D sculpture mouse parallax (gentle idle float when mouse is still) ---- */
+const sculpt = document.getElementById('sculpt');
+if (sculpt && !reduce) {
+  let rx = 0, ry = 0, tx = -6, ty = 10, hasMouse = false;
+  window.addEventListener('mousemove', e => {
+    hasMouse = true;
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    ty = ((e.clientX - cx) / cx) * 15;   // rotateY
+    tx = -((e.clientY - cy) / cy) * 11;  // rotateX
+  }, { passive: true });
+  (function loop(t){
+    if (!hasMouse) { // idle drift for touch devices
+      ty = Math.sin(t / 2600) * 12;
+      tx = Math.cos(t / 3400) * 7 - 4;
+    }
+    rx += (tx - rx) * 0.055;
+    ry += (ty - ry) * 0.055;
+    sculpt.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    requestAnimationFrame(loop);
+  })(0);
+}
+
+/* ---- hero slider ---- */
+(function(){
+  const wrap = document.getElementById('heroSlider');
+  if (!wrap) return;
+  const slides = wrap.querySelectorAll('.h-slide');
+  const dotsBox = document.getElementById('heroDots');
+  let cur = 0, timer = null;
+  const DURATION = 5000;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'h-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    d.addEventListener('click', () => go(i, true));
+    dotsBox.appendChild(d);
+  });
+  const dots = dotsBox.querySelectorAll('.h-dot');
+
+  function go(i, manual){
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    dots.forEach((d, k) => {
+      d.classList.remove('active');
+      if (k === cur) { void d.offsetWidth; d.classList.add('active'); } // restart progress bar
+    });
+    if (manual) restart();
+  }
+  function restart(){
+    clearInterval(timer);
+    if (!reduce) timer = setInterval(() => go(cur + 1), DURATION);
+  }
+  document.getElementById('nextSlide').addEventListener('click', () => go(cur + 1, true));
+  document.getElementById('prevSlide').addEventListener('click', () => go(cur - 1, true));
+  wrap.addEventListener('mouseenter', () => { wrap.classList.add('paused'); clearInterval(timer); });
+  wrap.addEventListener('mouseleave', () => { wrap.classList.remove('paused'); restart(); });
+  restart();
+})();
+
+/* ---- logo slider: duplicate the set for a seamless loop ---- */
+(function(){
+  const track = document.getElementById('logoTrack');
+  if (!track) return;
+  track.appendChild(track.querySelector('.logo-set').cloneNode(true));
+})();
+
+/* ---- 3D tilt + spotlight on cards ---- */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+    if (reduce) return;
+    const rY = ((x / r.width) - .5) * 8;
+    const rX = (.5 - (y / r.height)) * 8;
+    card.style.transform = 'perspective(800px) rotateX(' + rX + 'deg) rotateY(' + rY + 'deg) translateY(-4px)';
+  }, { passive: true });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+  });
+});
+
+/* ---- scroll reveal ---- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      const el = en.target;
+      el.style.transition = 'opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1)';
+      el.style.transitionDelay = (el.dataset.d || 0) + 'ms';
+      el.style.opacity = 1;
+      el.style.transform = 'translateY(0)';
+      io.unobserve(el);
+    }
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.rv').forEach((el, i) => {
+  el.dataset.d = (i % 3) * 90;
+  if (reduce) { el.style.opacity = 1; el.style.transform = 'none'; return; }
+  io.observe(el);
+});
+
+/* ---- count-up stats ---- */
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.count;
+    cio.unobserve(el);
+    if (reduce) { el.textContent = target + '+'; return; }
+    const t0 = performance.now(), dur = 1400;
+    (function tick(now){
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + (p === 1 ? '+' : '');
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}, { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+</script>
+</body>
+</html>
